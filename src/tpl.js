@@ -20,7 +20,9 @@
     const kind = p => /^Set|€/.test(p.z) ? 'gift' : /g$/.test(p.z) ? 'jar' : 'drop';
     const peek = p => p.f ? `<button class="peek" type="button" data-peek aria-pressed="false" aria-label="Show the texture: ${G.tex[tex(p.f)][0].toLowerCase()}"><img src="${R}img/o-${p.f}.webp" width="176" height="176" alt="" loading="lazy"></button>` : '';
     const card = (p, o = {}) => `<li class="card${p.o ? ' gone' : ''}" data-i="${p.i}"><div class="pic"><a href="${url(p)}" tabindex="-1" aria-hidden="true">${shot(p, { eager: o.eager, alt: '' })}${p.f ? `<span class="tex" data-t="${p.f}"><em>${G.tex[tex(p.f)][0]}: ${G.tex[tex(p.f)][1]}</em></span>` : ''}</a>${peek(p)}${fav(p)}${p.v ? `<span class="save">${icon('tag')}Saves ${eur(p.v)}</span>` : ''}</div><${o.h || 'h3'} class="nm"><a href="${url(p)}">${esc(p.e)}</a></${o.h || 'h3'}><p class="lv" lang="lv">${esc(p.l)}</p><p class="meta">${p.z ? `<span>${icon(kind(p))}${p.z}</span>` : ''}${p.r ? `<span>${icon('chat')}<u>${p.r}<i> review${p.r > 1 ? 's' : ''}</i></u></span>` : ''}</p><div class="row">${price(p)}${p.o ? `<a class="add" href="${R}${G.cats[p.a].u}/?type=${p.y}">${icon('right')}<span>Similar</span></a>` : add(p)}</div></li>`;
+    /* товар без рамки: снимок с запечёнными мягкими краями (tools/bake.py), подпись под ним */
+    const stage = p => p.n ? `<li class="stage" data-i="${p.i}"><a class="st-p" href="${url(p)}" tabindex="-1" aria-hidden="true"><img src="${R}img/i/${p.i}.webp" width="960" height="1200" alt="" decoding="async"></a><h3 class="nm"><a href="${url(p)}">${esc(p.e)}</a></h3><p class="lv" lang="lv">${esc(p.l)}</p><div class="row">${price(p)}${add(p)}</div></li>` : card(p);
     const mark = (id, c) => `<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path transform="translate(${50 - 50 * (c || .8)} ${50 - 50 * (c || .8)}) scale(${c || .8})" d="${(w.MARKS || {})[id] || ''}"/></svg>`;
-    return { G, P, by, esc, eur, icon, url, win, shot, price, add, fav, kind, card, mark, tex, R };
+    return { G, P, by, esc, eur, icon, url, win, shot, price, add, fav, kind, card, stage, mark, tex, R };
   };
 })(typeof window === 'undefined' ? globalThis : window);
