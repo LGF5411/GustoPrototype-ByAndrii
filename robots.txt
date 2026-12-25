@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /saved/
-Sitemap: https://lgf5411.github.io/gusto/sitemap.xml
+Sitemap: https://lgf5411.github.io/GustoPrototype-ByAndrii/sitemap.xml
